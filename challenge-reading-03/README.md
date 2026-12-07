@@ -57,8 +57,8 @@
 |-|-|
 | 赛题 | `product-arena-01-5a9928c1`（Reading 03 · Research Paper Translation） |
 | 作品链接 | <https://github.com/conglei0613/paper-translation/tree/main/paper-translation> |
-| 提交时间 | 2026-12-07 14:00 UTC |
-| attempt id | **150066** |
+| 提交时间 | 2026-12-07 14:09 UTC |
+| attempt id | **150088** |
 | 提交内容 | ARM bundle（`arm_manifest.json` + `submission/SKILL.md` 契约路径 + 技能本体 + 结果与图表 + 执行日志 + trace + `knowledge/claims.json`），约 1.3 MB / 76 文件 |
 | 提交方式 | 建 attempt → 上传 bundle → **同一次运行里连续调 `/score`**（漏掉这一步会被判"未收到提交包"，见下） |
 | 运行方式 | 平台用组织方固定 3 个案例加载本 Skill 执行；本仓库不含预制答案 |
@@ -90,7 +90,41 @@ tolerance。本作品的图是**译文回填版面图**，不是论文图 1 的�
 因此这里保持 0 并写清原因。评审依据是 bundle 内的 `README.md`、`results/`、`skills/`
 与本页材料。
 
-### 自动评分卡读数（150066）
+### 通道问题：为什么 ARM 包在这题上恒为 0
+
+拿同题高分提交做对照（attempt 公开可读）：
+
+| 字段 | 高分 #89277（82 分） | 本作品 #150088 |
+|-|-|-|
+| `harness` | `harbor-lbg` | `null` |
+| `agentFramework` | `Claude Code` | `null` |
+| `method` | `Playground CLI submission` | 空 |
+| `rawMessagesPath` | `traces/89277/raw_messages.jsonl` | `null` |
+| `bundlePath` | `null`（**没有 ARM 包**） | `bundles/attempt_150088_arm.zip` |
+| `resultsJson` | `harbor_reward 0.82` → 82 分 | `null` |
+| `scorecard` | `{harbor_replay_executed: 1, harbor_reward: 0.82}` | `{packaging: 0.5, executability: 0.5, output_coverage: 0, result_fidelity: 0, trace_quality: 1}` |
+
+结论：本题属于 Reading 系列 Skill 创作类，评分来自 **Harbor 回放一段 agent 会话**
+（由 `@paper2arm/playground-cli` 提交，`scored_by: playground-worker/harbor-lbg`，
+`score = harbor_reward × 100`）。ARM 包是**复现类**赛题的通道——`submit-attempt` 技能
+与那张六维评分卡就是为复现设计的；用在这题上只会跑出一张不适用的卡，恒为 0。
+
+也验证过“补齐 deviations 就能涨分”这条路走不通：在 `characterization.json` 里加入由
+`submission/verify_outputs.py` **实测**出的三项偏差后重新提交（150088），六维卡逐字段
+不变（`output_coverage` 仍 0、`result_fidelity` 仍 0）。这些字段由服务端复现流水线
+自己计算，声明值仅作参考。
+
+那三项实测值仍然保留在包里，因为它们是真实的、可复算的：
+
+| 指标 | 值 | 怎么算的 |
+|-|-|-|
+| 核验通过率 | 15/18 = 0.833 | `results/verify.json` 的 error/warn 计数 |
+| 量值保留率 | 24/24 = 1.000 | 原文带小数或单位的数字是否都出现在译文中（参考文献编号不计） |
+| 锚点覆盖率 | 16/16 = 1.000 | 每条译文的块号是否都能在 `results/units.json` 里查到 |
+
+复核方式：`python submission/verify_outputs.py`（只读包内文件，无网络、无硬编码）。
+
+### 自动评分卡读数（150088）
 
 | 维度 | 值 | 说明 |
 |-|-|-|
