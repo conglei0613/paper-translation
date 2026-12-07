@@ -57,30 +57,46 @@
 |-|-|
 | 赛题 | `product-arena-01-5a9928c1`（Reading 03 · Research Paper Translation） |
 | 作品链接 | <https://github.com/conglei0613/paper-translation/tree/main/paper-translation> |
-| 提交时间 | 2026-12-07 11:43 UTC |
-| attempt id | **149885** |
-| 提交内容 | ARM bundle（`arm_manifest.json` + 技能本体 + 结果与图表 + 执行日志 + trace + knowledge/claims.json），约 1.3 MB / 76 文件（含 submission/ 契约路径） |
+| 提交时间 | 2026-12-07 11:52 UTC |
+| attempt id | **149979** |
+| 提交内容 | ARM bundle（`arm_manifest.json` + `submission/SKILL.md` 契约路径 + 技能本体 + 结果与图表 + 执行日志 + trace + `knowledge/claims.json`），约 1.3 MB / 76 文件 |
+| 提交方式 | **只上传 bundle，不触发自动评分**（本题无自动评测，见下） |
 | 运行方式 | 平台用组织方固定 3 个案例加载本 Skill 执行；本仓库不含预制答案 |
 
 <!-- SUBMISSION_RECEIPT -->
 
-### 平台自动评分卡的实际读数（如实记录）
+### 关于"分数 0%"：一次误触发，已撤回
 
-上传后平台给出的是**复现类评分卡**，不是本题的人工评分：
+平台上有三个容易混淆的状态：
+
+| 状态 | 触发条件 | 含义 |
+|-|-|-|
+| `not_received`（排队中） | 建了 attempt 但没上传 bundle | 等回执；等够 30 分钟也不会有评测机来领 |
+| `awaiting_receipt`（排队中） | 已上传 bundle、未评分 | **本题的正常落点**：`scoring.strategy = human_review_only`，没有自动评测 |
+| `scored` / `final` | 调用了 `POST /api/attempts/{id}/score` | 跑通用**复现类**评分卡，并把分数写死 |
+
+我最初多走了一步，调用了 `/score`：平台于是跑了复现类评分卡——
+`output_coverage` 比"论文目标图 ∩ 提交图"、`result_fidelity` 比"提交图 vs 论文图的
+偏差 / tolerance"。本题没有这个口径，两项全 0，记录被标成 `final` 与 **0%**
+（attempt 149885，已删除）。现在的 149979 只上传 bundle，停在人工队列里，不再写死分数。
+
+**为什么不把那两项刷绿**：要让它非零，得声明"我的图 vs 论文图 1"的 deviations 与
+tolerance。本作品的图是**译文回填版面图**，不是论文图 1 的复现；硬编一组偏差就是伪造证据。
+因此这里保持 0 并写清原因。评审依据是 bundle 内的 `README.md`、`results/`、`skills/`
+与本页材料。
+
+### 曾经的自动评分卡读数（149885，留档）
 
 | 维度 | 值 | 说明 |
 |-|-|-|
 | `trace_quality` | 1.00 | 轨迹可用：tool_call/tool_result 成对，artifact 指向真实文件 |
 | `packaging` | 0.50 | 部分材料被识别 |
 | `executability` | 0.50 | 同上 |
-| `output_coverage` | 0.00 | 该公式比较"论文目标图 ∩ 提交图"，本题没有要复现的论文图 |
-| `result_fidelity` | 0.00 | 同上，无 figure tolerance 可比 |
+| `output_coverage` | 0.00 | 比较"论文目标图 ∩ 提交图"，本题没有要复现的论文图 |
+| `result_fidelity` | 0.00 | 无 figure tolerance 可比 |
 | `bundleStatus` | `incomplete` | 自动完整性判据面向复现类作品 |
-| 总分 | 0.00 | 本题 `scoring.strategy = human_review_only`，该分数不构成比赛成绩 |
 
-**为什么不把这两项刷上去**：`output_coverage` 与 `result_fidelity` 需要声明
-"我的图 vs 论文图"的 deviations 与 tolerance。本作品的图是**译文回填版面图**，
-不是论文图 1 的复现，硬凑一组 deviations 属于伪造证据，因此保持 0 并在此说明。
+
 本作品被评审的依据是 bundle 内的 `README.md`、`results/`、`skills/` 与上面的人工可读材料。
 
 
