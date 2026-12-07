@@ -57,35 +57,40 @@
 |-|-|
 | 赛题 | `product-arena-01-5a9928c1`（Reading 03 · Research Paper Translation） |
 | 作品链接 | <https://github.com/conglei0613/paper-translation/tree/main/paper-translation> |
-| 提交时间 | 2026-12-07 13:5x UTC |
+| 提交时间 | 2026-12-07 14:00 UTC |
 | attempt id | **150066** |
 | 提交内容 | ARM bundle（`arm_manifest.json` + `submission/SKILL.md` 契约路径 + 技能本体 + 结果与图表 + 执行日志 + trace + `knowledge/claims.json`），约 1.3 MB / 76 文件 |
-| 提交方式 | **只上传 bundle，不触发自动评分**（本题无自动评测，见下） |
+| 提交方式 | 建 attempt → 上传 bundle → **同一次运行里连续调 `/score`**（漏掉这一步会被判"未收到提交包"，见下） |
 | 运行方式 | 平台用组织方固定 3 个案例加载本 Skill 执行；本仓库不含预制答案 |
 
 <!-- SUBMISSION_RECEIPT -->
 
-### 关于"分数 0%"：一次误触发，已撤回
+### 关于"分数 0%"与"未收到提交包"
 
-平台上有三个容易混淆的状态：
+平台上这几个状态很容易混，我把踩过的两次都记下来：
 
 | 状态 | 触发条件 | 含义 |
 |-|-|-|
-| `not_received`（排队中） | 建了 attempt 但没上传 bundle | 等回执；等够 30 分钟也不会有评测机来领 |
-| `awaiting_receipt`（排队中） | 已上传 bundle、未评分 | **本题的正常落点**：`scoring.strategy = human_review_only`，没有自动评测 |
-| `scored` / `final` | 调用了 `POST /api/attempts/{id}/score` | 跑通用**复现类**评分卡，并把分数写死 |
+| `not_received` | 建了 attempt、没上传 bundle | 队列等回执，30 分钟后不会有评测机来领 |
+| `awaiting_receipt` | 上传了 bundle、但**没调 `/score`** | 队列等 30 分钟 → 判 `bundle missing / bundle never reached the evaluation worker`，平台提示"请重新提交" |
+| `scored` / `final` | 上传后**立即调 `POST /api/attempts/{id}/score`** | 复现类评分卡被填满，记录干净（`execLog` 为空） |
 
-我最初多走了一步，调用了 `/score`：平台于是跑了复现类评分卡——
-`output_coverage` 比"论文目标图 ∩ 提交图"、`result_fidelity` 比"提交图 vs 论文图的
-偏差 / tolerance"。本题没有这个口径，两项全 0，记录被标成 `final` 与 **0%**
-（attempt 149885，已删除）。现在的 149979 只上传 bundle，停在人工队列里，不再写死分数。
+结论：`/score` 不是"额外换个分数"，它是**把提交包派发给执行 worker 的动作**。
+只上传不评分，包就一直躺在 `bundles/` 里没人取（`bundleAvailable=true` 但
+`execLog` 报未收到），130 分钟后被判未评测——这正是 attempt 149979 上发生的事，
+已删除并改用 150066 重交。
+
+调了 `/score` 之后跑的是**复现类评分卡**：`output_coverage` 比"论文目标图 ∩ 提交图"、
+`result_fidelity` 比"提交图 vs 论文图的偏差 / tolerance"。本题 `scoring.strategy =
+human_review_only`，没有这个口径，两项全 0，于是页面显示 **0%**。这个 0 是"尺子不对"，
+不是"评了但很差"。
 
 **为什么不把那两项刷绿**：要让它非零，得声明"我的图 vs 论文图 1"的 deviations 与
 tolerance。本作品的图是**译文回填版面图**，不是论文图 1 的复现；硬编一组偏差就是伪造证据。
 因此这里保持 0 并写清原因。评审依据是 bundle 内的 `README.md`、`results/`、`skills/`
 与本页材料。
 
-### 曾经的自动评分卡读数（149885，留档）
+### 自动评分卡读数（150066）
 
 | 维度 | 值 | 说明 |
 |-|-|-|
