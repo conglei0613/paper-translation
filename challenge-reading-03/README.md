@@ -57,11 +57,32 @@
 |-|-|
 | 赛题 | `product-arena-01-5a9928c1`（Reading 03 · Research Paper Translation） |
 | 作品链接 | <https://github.com/conglei0613/paper-translation/tree/main/paper-translation> |
-| 提交时间 | 2026-12-07（UTC） |
-| attempt id | 见下方"提交回执" |
+| 提交时间 | 2026-12-07 11:39 UTC |
+| attempt id | **149884** |
+| 提交内容 | ARM bundle（`arm_manifest.json` + 技能本体 + 结果与图表 + 执行日志 + trace + knowledge/claims.json），约 1.2 MB / 50 文件 |
 | 运行方式 | 平台用组织方固定 3 个案例加载本 Skill 执行；本仓库不含预制答案 |
 
 <!-- SUBMISSION_RECEIPT -->
+
+### 平台自动评分卡的实际读数（如实记录）
+
+上传后平台给出的是**复现类评分卡**，不是本题的人工评分：
+
+| 维度 | 值 | 说明 |
+|-|-|-|
+| `trace_quality` | 1.00 | 轨迹可用：tool_call/tool_result 成对，artifact 指向真实文件 |
+| `packaging` | 0.50 | 部分材料被识别 |
+| `executability` | 0.50 | 同上 |
+| `output_coverage` | 0.00 | 该公式比较"论文目标图 ∩ 提交图"，本题没有要复现的论文图 |
+| `result_fidelity` | 0.00 | 同上，无 figure tolerance 可比 |
+| `bundleStatus` | `incomplete` | 自动完整性判据面向复现类作品 |
+| 总分 | 0.00 | 本题 `scoring.strategy = human_review_only`，该分数不构成比赛成绩 |
+
+**为什么不把这两项刷上去**：`output_coverage` 与 `result_fidelity` 需要声明
+"我的图 vs 论文图"的 deviations 与 tolerance。本作品的图是**译文回填版面图**，
+不是论文图 1 的复现，硬凑一组 deviations 属于伪造证据，因此保持 0 并在此说明。
+本作品被评审的依据是 bundle 内的 `README.md`、`results/`、`skills/` 与上面的人工可读材料。
+
 
 ## 5. 复现
 
