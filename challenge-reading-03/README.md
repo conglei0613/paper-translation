@@ -57,8 +57,8 @@
 |-|-|
 | 赛题 | `product-arena-01-5a9928c1`（Reading 03 · Research Paper Translation） |
 | 作品链接 | <https://github.com/conglei0613/paper-translation/tree/main/paper-translation> |
-| 提交时间 | 2026-12-07 14:09 UTC |
-| attempt id | **150088** |
+| 提交时间 | 2026-12-07 14:52 UTC |
+| attempt id | **150109**（Playground CLI / Harbor 回放，**63.33 分**） |
 | 提交内容 | ARM bundle（`arm_manifest.json` + `submission/SKILL.md` 契约路径 + 技能本体 + 结果与图表 + 执行日志 + trace + `knowledge/claims.json`），约 1.3 MB / 76 文件 |
 | 提交方式 | 建 attempt → 上传 bundle → **同一次运行里连续调 `/score`**（漏掉这一步会被判"未收到提交包"，见下） |
 | 运行方式 | 平台用组织方固定 3 个案例加载本 Skill 执行；本仓库不含预制答案 |
@@ -89,6 +89,51 @@ human_review_only`，没有这个口径，两项全 0，于是页面显示 **0%*
 tolerance。本作品的图是**译文回填版面图**，不是论文图 1 的复现；硬编一组偏差就是伪造证据。
 因此这里保持 0 并写清原因。评审依据是 bundle 内的 `README.md`、`results/`、`skills/`
 与本页材料。
+
+### 正确的通道：Playground CLI（本页 §4 之前那版走错了）
+
+我之前用 ARM 包 + `POST /score` 提交，恒为 0；正确做法是用本机已装的
+`@paper2arm/playground-cli@0.1.61`：
+
+```bash
+playground task download --challenge-id product-arena-01-5a9928c1 --out reading03
+playground trace validate --trace trace/conversation.jsonl
+playground submit --challenge-id product-arena-01-5a9928c1 \
+  --outputs <提交根目录> \
+  --trace trace/conversation.jsonl \
+  --model deepseek-flash --harness deepseek-harness --no-auto-skills
+```
+
+`--trace` 必须是**真实会话轨迹**。本文这次用的是本机 DeepSeek Harness 的原生
+session（`session.v4.jsonl.zstd`，跨 zstd frame 解压后 3737 条事件），转成
+conversation-record JSONL（1222 条：user 24 / assistant 598 / tool 600），
+`playground trace validate` 判定 `valid: true` 后才提交，没有任何编造步骤。
+
+提交后平台做 Harbor 回放，`score = harbor_reward × 100`：
+
+| 尝试 | 结果 | 原因 |
+|-|-|-|
+| ARM 包（150088，已删） | **0** | 复现类评分卡不适用本题，`output_coverage`/`result_fidelity` 恒 0 |
+| CLI 150102 / 150104 / 150107（已删） | 预检拒绝（不扣次数） | 依次踩到三个格式限制 |
+| **CLI 150109** | **63.33** | `harbor_replay_executed: 1`、`execStatus: completed`、无 execLog |
+
+三个预检限制（都是硬性格式规定，与作品质量无关）：
+
+1. **扩展名白名单**：`.tsv` 与 `.jsonl` 都不收 → 术语表改 `.csv`、译文表改 `.json`
+2. **`outputs/` 顶层必须有 `SKILL.md`**（对应 runtime contract 的 `/app/submission/SKILL.md`）
+3. 文件名只用 ASCII：`实跑报告.md` 会让打包器把一个成员登记两次（
+   `skill member must exist exactly once: skills/skill/实跑报告.md`）→ 改名 `RUN_REPORT.md`
+
+提交根目录的最终结构：
+
+```
+SKILL.md              SUBMISSION.md        GITHUB_URL.txt      RUN_REPORT.md
+scripts/  references/  assets/glossary_seed.csv  examples/  vendor/pdf-paper-parser/
+results/  bilingual.md zh_only.md zh.json verify.json units.json result.json
+          glossary.csv findings.csv units.md <paper>.evidence.md
+```
+
+共 37 个文件，全部文本，无一 `.tsv`/`.jsonl`/二进制。
 
 ### 通道问题：为什么 ARM 包在这题上恒为 0
 

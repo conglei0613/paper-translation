@@ -32,14 +32,24 @@ class Term:
                 "1" if self.keep_en else "0", self.domain, self.evidence, self.note]
 
 
+def _dialect_for(path) -> str:
+    """`.csv` is comma-separated, `.tsv` is tab-separated.
+
+    The submission precheck only accepts a whitelist of text extensions and
+    `.tsv` is not on it, so the shipped seed table is `.csv`; user-supplied
+    tables may be either, hence the sniff.
+    """
+    return "," if str(path).lower().endswith(".csv") else "\t"
+
+
 def load_terms(path) -> List[Term]:
     terms: List[Term] = []
     import pathlib
     p = pathlib.Path(path)
     if not p.exists():
         return terms
-    with open(p, encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
+    with open(p, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter=_dialect_for(p)):
             if not row.get("en"):
                 continue
             terms.append(Term(
@@ -54,7 +64,7 @@ def load_terms(path) -> List[Term]:
 
 def save_terms(path, terms: Sequence[Term]) -> None:
     with open(path, "w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w = csv.writer(fh, delimiter=_dialect_for(path), lineterminator="\n")
         w.writerow(TSV_HEADER)
         for t in terms:
             w.writerow(t.as_row())

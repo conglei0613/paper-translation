@@ -65,7 +65,7 @@ python $S units --pdf paper.pdf --pages 1-2 --work work
 #    已有解析结果时：python $S units --parsed out/paper.parsed.json --pages 1-2 --work work
 
 # 2) 术语表：内置种子 + 本文候选术语（candidates.tsv 标出哪些还没锁）
-python $S glossary --work work --seed assets/glossary_seed.tsv
+python $S glossary --work work --seed assets/glossary_seed.csv
 
 # 3) 逐单元翻译请求（携带上一单元译文 + 该单元适用术语 + 硬约束）
 python $S plan --work work
@@ -187,7 +187,7 @@ scripts/trlib/glossary.py       术语提取/锁定/强制
 scripts/trlib/verify.py         12 类核验
 scripts/trlib/align.py          双语对照 md/html/csv/jsonl
 scripts/trlib/qc.py             版面框图/回填图/对比图/看板
-assets/glossary_seed.tsv        98 条跨学科术语种子（含禁用变体与取舍理由）
+assets/glossary_seed.csv        98 条跨学科术语种子（含禁用变体与取舍理由）
 references/units.md             单元构建规则与接续判据
 references/glossary.md          术语表协议与误报规避
 references/verification.md      核验项、严重级、人工复核口径
