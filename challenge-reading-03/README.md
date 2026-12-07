@@ -57,8 +57,8 @@
 |-|-|
 | 赛题 | `product-arena-01-5a9928c1`（Reading 03 · Research Paper Translation） |
 | 作品链接 | <https://github.com/conglei0613/paper-translation/tree/main/paper-translation> |
-| 提交时间 | 2026-12-07 11:52 UTC |
-| attempt id | **149979** |
+| 提交时间 | 2026-12-07 13:5x UTC |
+| attempt id | **150066** |
 | 提交内容 | ARM bundle（`arm_manifest.json` + `submission/SKILL.md` 契约路径 + 技能本体 + 结果与图表 + 执行日志 + trace + `knowledge/claims.json`），约 1.3 MB / 76 文件 |
 | 提交方式 | **只上传 bundle，不触发自动评分**（本题无自动评测，见下） |
 | 运行方式 | 平台用组织方固定 3 个案例加载本 Skill 执行；本仓库不含预制答案 |
