@@ -1,0 +1,117 @@
+{
+  "case_id": "product-arena-01-5a9928c1",
+  "status": "success",
+  "skill": {
+    "name": "paper-translation",
+    "version": "2.0.0",
+    "built_on": {
+      "skill": "pdf-paper-parser",
+      "path": ".",
+      "located_by": "provided",
+      "schema_version": "1.0",
+      "reading_order_model": "column-band-v1"
+    }
+  },
+  "input": {
+    "pdf": "C:\\Users\\Lenovo\\Desktop\\s41467-025-56812-y.pdf",
+    "pages": "1-2",
+    "parsed_json": "C:\\Users\\Lenovo\\Desktop\\算法\\文献翻译skill\\work\\00_parse\\s41467-025-56812-y.parsed.json",
+    "document": {
+      "title": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "doi": "10.1038/s41467-025-56812-y",
+      "n_pages": 14,
+      "sha256": "7c015bcef95f86cd78232d9146cba529c3976ec6a2095af10b9e7055d79422d1"
+    },
+    "parse_status": "success"
+  },
+  "outputs": {
+    "units": "01_units/units.json",
+    "glossary": "02_glossary/glossary.tsv",
+    "bilingual_markdown": "03_translate/bilingual.md",
+    "bilingual_html": "03_translate/bilingual.html",
+    "bilingual_csv": "03_translate/bilingual.csv",
+    "bilingual_jsonl": "03_translate/bilingual.jsonl",
+    "verification": "04_verify/verify.json",
+    "findings": "04_verify/findings.csv"
+  },
+  "counts": {
+    "units_total": 17,
+    "units_translatable": 16,
+    "units_translated": 16,
+    "units_skipped_as_furniture": 5,
+    "glossary_terms": 98,
+    "findings_error": 0,
+    "findings_warn": 3,
+    "number_retention": 0.961,
+    "overflow_units": 7
+  },
+  "evidence": {
+    "id_scheme": "解析器块号 p<page>b<block>（页从 0 起），多块合并写作 a+b；与 <name>.evidence.md、parsed.json.blocks[].bbox 同一编号",
+    "parsed_json": "C:\\Users\\Lenovo\\Desktop\\算法\\文献翻译skill\\work\\00_parse\\s41467-025-56812-y.parsed.json",
+    "layout_owner": "pdf-paper-parser（本 Skill 不含版面算法）",
+    "figures": [
+      "length_ratio.png",
+      "page1_compare.png",
+      "page1_original.png",
+      "page1_units.png",
+      "page1_zh.png",
+      "page2_compare.png",
+      "page2_original.png",
+      "page2_units.png",
+      "page2_zh.png",
+      "parser_fig1.png",
+      "qc_dashboard.png"
+    ],
+    "document_sha256": "7c015bcef95f86cd78232d9146cba529c3976ec6a2095af10b9e7055d79422d1"
+  },
+  "uncertainty": {
+    "parser_uncertainties": [
+      {
+        "scope": "block",
+        "page": 1,
+        "block_id": "p1b22",
+        "issue": "出现可疑字符 ['pð']，疑似 PDF 的 ToUnicode 映射把数学括号/符号替换成了拉丁字母",
+        "action": "按原样保留，未做替换猜测；该处符号语义需对照页面图像确认"
+      }
+    ],
+    "human_review_queue": [
+      {
+        "unit": "p1b21+p1b22",
+        "check": "number_math",
+        "severity": "warn",
+        "detail": "数字 2 未保留：该处为数学符号误码（见 symbol_decode），译文按符号处理属合理判断，需人工确认",
+        "evidence": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+      },
+      {
+        "unit": "p1b21+p1b22",
+        "check": "symbol_decode",
+        "severity": "warn",
+        "detail": "原文形如 'x 2 R'，很可能是 '∈' 被 PDF 解码成 '2'：须按原图核对，勿照抄",
+        "evidence": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+      },
+      {
+        "unit": "p1b21+p1b22",
+        "check": "glyph_loss",
+        "severity": "warn",
+        "detail": "该块含无法映射的符号（ð/Þ/私有区字符）：不得猜测补全，需按原图核对",
+        "evidence": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+      }
+    ],
+    "not_translated": [
+      "fig:fig1-0"
+    ],
+    "symbol_decode_suspects": [
+      {
+        "unit": "p1b21+p1b22",
+        "text": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is the sum of the measured signal "
+      }
+    ],
+    "units_with_glyph_loss": []
+  },
+  "limits": [
+    "只翻译给定页范围；页外内容未处理",
+    "图区本身不译；图内文字由解析器隔离在 inner_text，默认不译（见 not_translated）",
+    "参考文献条目保留原文，不做结构化解析",
+    "无文字层页面：解析器标 needs_ocr，本 Skill 不补写内容"
+  ]
+}

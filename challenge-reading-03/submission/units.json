@@ -1,0 +1,587 @@
+{
+  "debug": {
+    "pages_window": [
+      1,
+      2
+    ],
+    "flow_total": 23,
+    "units": 18,
+    "translatable": 17,
+    "skipped": 5,
+    "stitched_units": [
+      {
+        "merged": "p0b9+p0b10+p1b13",
+        "parts": [
+          "p0b9+p0b10+p1b13",
+          "p1b13"
+        ],
+        "reason": "sentence did not end"
+      }
+    ],
+    "units_after_stitch": 17,
+    "stitched": 1,
+    "stripped_trailing_furniture": []
+  },
+  "units": [
+    {
+      "id": "p0b2",
+      "kind": "title",
+      "role": "title",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b2"
+      ],
+      "bbox": [
+        39.7,
+        113.5,
+        485.4,
+        195.2
+      ],
+      "bbox_on_page": 1,
+      "size": 25.9,
+      "translate": true,
+      "note": "",
+      "section": "",
+      "text": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "n_chars": 104,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b3",
+      "kind": "meta",
+      "role": "meta",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b3"
+      ],
+      "bbox": [
+        39.7,
+        230.9,
+        134.2,
+        239.4
+      ],
+      "bbox_on_page": 1,
+      "size": 8.47,
+      "translate": true,
+      "note": "刊头元数据（日期等）；数字与日期格式按中文习惯重排",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "Received: 23 April 2024",
+      "n_chars": 23,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "元数据按角色分别处理：日期可译，标识符不译",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b4",
+      "kind": "meta",
+      "role": "meta",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b4"
+      ],
+      "bbox": [
+        39.7,
+        250.7,
+        146.0,
+        259.1
+      ],
+      "bbox_on_page": 1,
+      "size": 8.47,
+      "translate": true,
+      "note": "刊头元数据（日期等）；数字与日期格式按中文习惯重排",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "Accepted: 31 January 2025",
+      "n_chars": 25,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "元数据按角色分别处理：日期可译，标识符不译",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b5",
+      "kind": "meta",
+      "role": "authors",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b5"
+      ],
+      "bbox": [
+        217.3,
+        228.3,
+        494.5,
+        252.2
+      ],
+      "bbox_on_page": 1,
+      "size": 9.22,
+      "translate": true,
+      "note": "作者列表；上标单位编号必须原样保留",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "Yuichiro Iwamoto 1,5, Benjamin Salmon 2,5, Yusuke Yoshioka3, Ryosuke Kojima 4, Alexander Krull 2 & Sadao Ota1",
+      "n_chars": 109,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "元数据按角色分别处理：日期可译，标识符不译",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b7",
+      "kind": "para",
+      "role": "abstract",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b7"
+      ],
+      "bbox": [
+        217.3,
+        279.3,
+        561.3,
+        512.4
+      ],
+      "bbox_on_page": 1,
+      "size": 9.96,
+      "translate": true,
+      "note": "摘要；数字、单位、终点指标须与原文一致",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "The large-scale multiparametric analysis of individual nanoparticles is increasingly vital in the diverse ﬁelds of biology, medicine, and materials science. However, the current methods struggle with the tradeoff between measurement scalability and sensitivity, especially when identifying rare nanoparticles in heterogeneous mixtures. By developing and combining an unsupervised deep learning-based denoising method and an optoﬂuidic device tuned for nanoparticle detection, we realize a nanoparticle analyzer that simultaneously achieves high scalability, throughput, and sensitivity levels; we name this approach “Deep Nanometry” (DNM). DNM detects polystyrene beads with a detection of limit of 30 nm at a throughput of over 100,000 events/second. The sensitive and scalable DNM directly detects rare target extracellular vesicles (EVs) in non-puriﬁed serum, making up as little as 0.002% of the 1,214,392 total particles. Moreover, DNM accurately and sufﬁciently counts diagnostic marker EVs present in only 0.93% and 0.17% of particle detections in sera of colorectal cancer patients and healthy controls, demonstrating its potential application to the early detection of colorectal cancer.",
+      "n_chars": 1196,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "首页首个长段落按摘要处理",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b8",
+      "kind": "para",
+      "role": "body",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b8"
+      ],
+      "bbox": [
+        39.7,
+        541.6,
+        294.8,
+        646.3
+      ],
+      "bbox_on_page": 1,
+      "size": 8.22,
+      "translate": true,
+      "note": "正文段落；数字/单位/公式/文献标记逐一保留",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "The rapidly evolving ﬁeld of biological nanoparticle research, crucial to a wide range of biology1-3, medicine4,5, and material engineering6,7, urgently demands methods that can analyze both the physical and chemical properties of individual particles at a scale. Many key applications in these ﬁelds require both high sensitivity and scalability to enable high-resolution and comprehensive analysis of heterogeneous populations8,9, including the identiﬁcation of rare subpopulations within diverse samples. This requirement becomes more challenging with smaller particles, as efforts to enhance detection sensitivity often compromise throughput.",
+      "n_chars": 646,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "正文段落",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b9+p0b10+p1b13",
+      "kind": "para",
+      "role": "body",
+      "page": 0,
+      "pages": [
+        1,
+        2
+      ],
+      "block_ids": [
+        "p0b9",
+        "p0b10",
+        "p1b13"
+      ],
+      "bbox": [
+        39.7,
+        538.3,
+        561.4,
+        678.5
+      ],
+      "bbox_on_page": 1,
+      "size": 8.22,
+      "translate": true,
+      "note": "正文段落；数字/单位/公式/文献标记逐一保留；跨页/跨栏接续合并（解析器留两块，译文合为一段）",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "For instance, extracellular vesicles (EVs), nano-sized lipid cargoes secreted by living cells, are intensively studied to reveal their important roles as intercellular communication tools10. Accurate and scalable proﬁling of EVs based on both size and markers is essential11,12 to understand their diverse functions in physiological processes and to pinpoint speciﬁc populations vital in pathological processes13,14. For small EVs, however, conventional high-sensitivity multi-parametric analysis techniques15-21 struggle with scalability, leading to limited statistical accuracy in detecting minor subpopulations. Critically, these techniques require sufﬁciently puriﬁed samples to detect the rare marker EVs, creating a substantial barrier to exploring the enormous diagnostic potential of EVs in complex body ﬂuids such as serum and plasma. The EV puriﬁcation process, dependent on laborious procedures and expensive equipment such as ultracentrifuges and sizeexclusion chromatography systems, severely limits practical clinical applications and may introduce variabilities depending on the separation methods22. Thus, there is a signiﬁcant need for a multiparametric nanoparticle analysis method that integrates high sensitivity with the ability to scale.",
+      "n_chars": 1259,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "正文段落",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p0b11",
+      "kind": "footnote",
+      "role": "affiliation",
+      "page": 0,
+      "pages": [
+        1
+      ],
+      "block_ids": [
+        "p0b11"
+      ],
+      "bbox": [
+        39.7,
+        701.3,
+        561.3,
+        742.4
+      ],
+      "bbox_on_page": 1,
+      "size": 7.45,
+      "translate": true,
+      "note": "作者单位/脚注；机构名保留英文原形并给中文通名",
+      "section": "High throughput analysis of rare nanoparticles with deep-enhanced sensitivity via unsupervised denoising",
+      "text": "1Research Center for Advanced Science and Technology, The University of Tokyo, Meguro 4-6-1, Shibuya, Tokyo, Japan. 2School of Computer Science, University of Birmingham, Birmingham, UK. 3Department of Molecular and Cellular Medicine, Institute of Medical Science, Tokyo Medical University, Nishishinjuku 6-7-1, Shinjuku, Tokyo, Japan. 4Graduate School of Medicine, The University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo, Japan. 5These authors contributed equally: Yuichiro Iwamoto, Benjamin Salmon. e-mail: a.f.f.krull@bham.ac.uk; sadaota@g.ecc.u-tokyo.ac.jp",
+      "n_chars": 556,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "单位名保留原文，便于核对",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p1b14",
+      "kind": "para",
+      "role": "body",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b14"
+      ],
+      "bbox": [
+        39.7,
+        81.2,
+        294.9,
+        292.9
+      ],
+      "bbox_on_page": 2,
+      "size": 8.22,
+      "translate": true,
+      "note": "正文段落；数字/单位/公式/文献标记逐一保留",
+      "section": "Article",
+      "text": "To address this challenge, here we develop a multiparametric nanoparticle analyzer with unparalleled sensitivity, throughput, and scalability by combining an optoﬂuidic apparatus tailored for nanoparticle analysis with an unsupervised deep learning-based denoising approach, which we call “Deep Nanometry” (DNM). This unsupervised approach requires only an empty-water time series in addition to the particle time series to be denoised itself for training a deep learningbased model; the model removes instrument- and environmentspeciﬁc noises and recovers very weak particle signals that were otherwise dismissed. DNM detects polystyrene beads as small as 30 nm based on theoretical ﬁtting of experimental measurements within the size distribution of 40 nm beads at a throughput of over 100,000 events/second (Supplementary ﬁg. 1, Supplementary ﬁg. 12) and scale up to millions of events. This scalable measurement system enables us to detect rare EVs representing 0.002% of the 1,214,392 total particles detected in serum without puriﬁcation. We demonstrate the cancer detection by accurately identifying CD9 and CD147 doublepositive EVs23 in 0.93% of colorectal cancer patient samples and 0.17% of healthy controls, achieving signiﬁcant diagnostic accuracy at p < 0.05.",
+      "n_chars": 1272,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "正文段落",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p1b15",
+      "kind": "heading",
+      "role": "heading",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b15"
+      ],
+      "bbox": [
+        39.7,
+        304.1,
+        76.7,
+        314.8
+      ],
+      "bbox_on_page": 2,
+      "size": 10.71,
+      "translate": true,
+      "note": "章节标题；层级由解析器 level 给出，不得并入正文",
+      "section": "Results",
+      "text": "Results",
+      "n_chars": 7,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "标题单独成段，保留层级",
+      "level": 1,
+      "cells": []
+    },
+    {
+      "id": "p1b16",
+      "kind": "heading",
+      "role": "heading",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b16"
+      ],
+      "bbox": [
+        39.7,
+        316.3,
+        217.9,
+        325.1
+      ],
+      "bbox_on_page": 2,
+      "size": 8.72,
+      "translate": true,
+      "note": "章节标题；层级由解析器 level 给出，不得并入正文",
+      "section": "Apparatus and denoising workﬂow for DNM",
+      "text": "Apparatus and denoising workﬂow for DNM",
+      "n_chars": 39,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "标题单独成段，保留层级",
+      "level": 2,
+      "cells": []
+    },
+    {
+      "id": "p1b17",
+      "kind": "para",
+      "role": "body",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b17"
+      ],
+      "bbox": [
+        39.7,
+        327.3,
+        294.9,
+        442.8
+      ],
+      "bbox_on_page": 2,
+      "size": 8.22,
+      "translate": true,
+      "note": "正文段落；数字/单位/公式/文献标记逐一保留",
+      "section": "Apparatus and denoising workﬂow for DNM",
+      "text": "In DNM, we establish an optoﬂuidic apparatus speciﬁcally tailored for nanoparticle measurement, as depicted in Fig. 1a. Aiming for sensitive, high-throughput and large-scale measurements, we employ a hydrodynamic focusing technique to form a stable, narrow, and rapidly ﬂowing stream of nanoparticles with a focusing width below 2 µm. Particle detection sensitivity is achieved by tightly focusing a 408 nm laser to produce an elliptical-shaped illumination area with an energy density of 12.5 kW/mm2, collecting side scatters with an objective lens possessing a high numerical aperture (NA = 0.95), and applying an optimized spatial ﬁlter with a size of 4 µm in the conjugate image plane to remove non-particle-derived signals (Supplementary Fig. 2).",
+      "n_chars": 751,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "正文段落",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p1b20",
+      "kind": "para",
+      "role": "body",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b20"
+      ],
+      "bbox": [
+        306.1,
+        49.0,
+        561.4,
+        325.0
+      ],
+      "bbox_on_page": 2,
+      "size": 8.22,
+      "translate": true,
+      "note": "正文段落；数字/单位/公式/文献标记逐一保留",
+      "section": "Apparatus and denoising workﬂow for DNM",
+      "text": "In the analysis pipeline of DNM, we develop a deep learning-based one-dimensional (1D) unsupervised denoising method to identify and quantify very weak scattering of nanoparticles buried in various background noises (Fig. 1b, Supplementary Fig. 3a). Speciﬁcally, we recover noise-free clean particle signals (including the time-series signals between the detected particles) from a given noisy measurement. Our method is a 1D adaptation of a recently developed image denoising approach24 and has three distinct advantages over other denoising approaches. The ﬁrst is that, by being deep learning-based, it allows us to automatically identify optimal parameters to remove complex noise that varies depending on environments and experimental and instrumental settings. Conventional design-based methods such as Gaussian ﬁlters require manual setting of parameters, making it practically difﬁcult to identify the appropriate parameters for the complexity of the noise on each experiment25,26. Secondly, by being unsupervised, clean, noise-free data are not necessary for training the system, and instead only the background noise and the very data to be denoised are necessary (Fig. 1b, Supplementary Fig. 3a). In contrast to the common supervised approach27,28, which requires pairs of clean and noise-free data, unsupervised denoising is particularly impactful in nanoparticle analysis, where it is difﬁcult to experimentally obtain noise-free data. Finally, our method acknowledges the ill-posed-ness of the denoising problem, where inﬁnitely many possible clean signals can explain a given noisy measurement29, by estimating the probability distribution over possible denoised signals for a given noisy measurement. This enables us to randomly sample denoised estimates.",
+      "n_chars": 1771,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "正文段落",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p1b21+p1b22",
+      "kind": "para",
+      "role": "body",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b21",
+        "p1b22"
+      ],
+      "bbox": [
+        306.1,
+        327.5,
+        561.4,
+        442.8
+      ],
+      "bbox_on_page": 2,
+      "size": 8.18,
+      "translate": true,
+      "note": "正文段落；数字/单位/公式/文献标记逐一保留",
+      "section": "Apparatus and denoising workﬂow for DNM",
+      "text": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is the sum of the measured signal intensity originating from the light scattered by particles (particle signal) s 2 RT and signal-independent background noise n 2 RT , where T is time series length. The particle signal s is affected by shot noise with a variance that depends linearly on the unknown underlying clean signal. The background noise n has a ﬁxed variance and is independent of the particle signal30, and we therefore describe it as sampled from probability distribution pðnÞ. Our denoising method removes signalindependent noise to recover the particle signal. Even though it is currently not able to remove the remaining shot noise, we",
+      "n_chars": 735,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "正文段落",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "fig:fig1-0",
+      "kind": "figure",
+      "role": "figure",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [],
+      "bbox": [
+        105.1,
+        467.81,
+        509.9,
+        634.52
+      ],
+      "bbox_on_page": 2,
+      "size": 0.0,
+      "translate": false,
+      "note": "图区（无可译文字）；图内文字由解析器隔离在 inner_text",
+      "section": "",
+      "text": "",
+      "n_chars": 0,
+      "glyph_loss": false,
+      "figure_image": "figures/fig1.png",
+      "explanation": "图区本身不译，题注单独成单元",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p1b23",
+      "kind": "figure_note",
+      "role": "figure_note",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b23"
+      ],
+      "bbox": [
+        421.4,
+        641.7,
+        510.3,
+        647.2
+      ],
+      "bbox_on_page": 2,
+      "size": 5.25,
+      "translate": true,
+      "note": "图内注释（缩写表等）；保留缩写原形",
+      "section": "Apparatus and denoising workﬂow for DNM",
+      "text": "※CNN: Convolutional Neural Network",
+      "n_chars": 34,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "图注补充说明，与题注分开保留",
+      "level": 0,
+      "cells": []
+    },
+    {
+      "id": "p1b18+p1b24",
+      "kind": "caption",
+      "role": "caption",
+      "page": 1,
+      "pages": [
+        2
+      ],
+      "block_ids": [
+        "p1b18",
+        "p1b24"
+      ],
+      "bbox": [
+        39.7,
+        656.2,
+        561.2,
+        732.9
+      ],
+      "bbox_on_page": 2,
+      "size": 6.97,
+      "translate": true,
+      "note": "图/表题注；编号与面板字母（a/b/c）原样保留",
+      "section": "Apparatus and denoising workﬂow for DNM",
+      "text": "Fig. 1 | Deep Nanometry (DNM): a highly sensitive, high-throughput, scalable multiparametric nanoparticle analyzer that combines specialized optoﬂuidic measurements with unsupervised deep learning-based noise reduction. a Schematic of the optoﬂuidic apparatus tailored for nanoparticle detection and analysis purposes. A hydrodynamic focusing method is used to tightly focus the stream of nanoparticles through the tightly focused light beam. Scattering and ﬂuorescence photons emitted by the particles pass through a spatial ﬁlter to remove the noise coming from outside the focal point and are detected using different photomultiplier tubes (PMTs). b Conceptual diagram of the unsupervised denoising method. The ﬁrst model, an autoregressive CNN, is trained to model background noise in the measurement system. The second model, incorporating the ﬁrst, is a VAE trained to model the particle signals. Finally, we obtain a consensus solution by randomly sampling many possible solutions from the trained signal model and calculating their median. This denoising approach allows us to push down the noise ﬂoor and increase the separation between particle peaks and noise, ultimately enabling the detection of smaller particles.",
+      "n_chars": 1227,
+      "glyph_loss": false,
+      "figure_image": null,
+      "explanation": "题注单独成段，编号不可改",
+      "level": 0,
+      "cells": []
+    }
+  ],
+  "skipped": [
+    {
+      "kind": "banner",
+      "page": 0,
+      "block_ids": [
+        "p0b0"
+      ],
+      "reason": "版式元素（banner/toc），不属于正文语义",
+      "text": "Article"
+    },
+    {
+      "kind": "banner",
+      "page": 0,
+      "block_ids": [
+        "p0b1"
+      ],
+      "reason": "版式元素（banner/toc），不属于正文语义",
+      "text": "https://doi.org/10.1038/s41467-025-56812-y"
+    },
+    {
+      "kind": "banner",
+      "page": 0,
+      "block_ids": [
+        "p0b6"
+      ],
+      "reason": "版式元素（banner/toc），不属于正文语义",
+      "text": "Check for updates"
+    },
+    {
+      "kind": "heading",
+      "page": 1,
+      "block_ids": [
+        "p1b12"
+      ],
+      "reason": "版式/装饰文字（^article$）",
+      "text": "Article"
+    },
+    {
+      "kind": "para",
+      "page": 1,
+      "block_ids": [
+        "p1b19"
+      ],
+      "reason": "版式/装饰文字（^https?://）",
+      "text": "https://doi.org/10.1038/s41467-025-56812-y"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "units_total": 17,
+    "units_translated": 16,
+    "numbers_checked": 77,
+    "numbers_matched": 74,
+    "units_checked": 16,
+    "citations_checked": 0,
+    "table_cells_checked": 0,
+    "table_cells_matched": 0,
+    "units_translatable": 16,
+    "findings_error": 0,
+    "findings_warn": 3,
+    "findings_info": 0,
+    "findings_by_check": {
+      "number_math": 1,
+      "symbol_decode": 1,
+      "glyph_loss": 1
+    },
+    "number_retention": 0.961,
+    "table_cell_retention": null,
+    "glossary_findings": 0
+  },
+  "findings": [
+    {
+      "unit": "p1b21+p1b22",
+      "check": "number_math",
+      "severity": "warn",
+      "detail": "数字 2 未保留：该处为数学符号误码（见 symbol_decode），译文按符号处理属合理判断，需人工确认",
+      "evidence": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+    },
+    {
+      "unit": "p1b21+p1b22",
+      "check": "symbol_decode",
+      "severity": "warn",
+      "detail": "原文形如 'x 2 R'，很可能是 '∈' 被 PDF 解码成 '2'：须按原图核对，勿照抄",
+      "evidence": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+    },
+    {
+      "unit": "p1b21+p1b22",
+      "check": "glyph_loss",
+      "severity": "warn",
+      "detail": "该块含无法映射的符号（ð/Þ/私有区字符）：不得猜测补全，需按原图核对",
+      "evidence": "Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+    }
+  ]
+}

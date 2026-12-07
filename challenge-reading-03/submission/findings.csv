@@ -1,0 +1,4 @@
+unit,check,severity,detail,evidence
+p1b21+p1b22,number_math,warn,数字 2 未保留：该处为数学符号误码（见 symbol_decode），译文按符号处理属合理判断，需人工确认,"Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+p1b21+p1b22,symbol_decode,warn,原文形如 'x 2 R'，很可能是 '∈' 被 PDF 解码成 '2'：须按原图核对，勿照抄,"Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"
+p1b21+p1b22,glyph_loss,warn,该块含无法映射的符号（ð/Þ/私有区字符）：不得猜测补全，需按原图核对,"Our denoising approach assumes that a measured noisy time series, x = s + n, x 2 RT , is t"

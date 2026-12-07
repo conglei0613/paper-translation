@@ -1,0 +1,7 @@
+{
+  "case_id": "demo-001",
+  "task": "把所给论文第 1-2 页翻译成中文，输出双语对照、术语表与核验记录。",
+  "pdf": "paper.pdf",
+  "pages": "1-2",
+  "target_language": "zh-CN"
+}

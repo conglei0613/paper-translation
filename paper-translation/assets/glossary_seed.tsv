@@ -1,0 +1,99 @@
+en	zh	forbidden	keep_en	domain	evidence	note
+nanoparticle	纳米颗粒	纳米粒子;纳米微粒;毫微粒	0	nanotech		particle 统一"颗粒"，与 bead 的"微球"区分
+nanoparticles	纳米颗粒	纳米粒子;纳米微粒	0	nanotech		
+extracellular vesicle	细胞外囊泡	胞外囊泡;细胞外小体;胞外小体	0	biology		定义句 "extracellular vesicles (EVs)" 为首次出现处
+extracellular vesicles	细胞外囊泡	胞外囊泡;细胞外小体;胞外小体	0	biology		
+small EV	小细胞外囊泡	小型细胞外囊泡;小囊泡	0	biology		与 small EVs 同译，勿简化成"小 EV"
+small EVs	小细胞外囊泡	小型细胞外囊泡;小囊泡	0	biology		
+EV	EV	胞外囊泡	1	biology		keep_en：摘要首现给全称后，正文保留缩写 EV
+EVs	EVs	胞外囊泡;EV	1	biology		
+denoising	去噪	降噪;除噪	0	signal		全文统一"去噪"；图注中 noise reduction 另译"降噪"
+denoise	去噪	降噪;除噪	0	signal		
+noise floor	噪声基底	噪声本底;底噪;噪声下限	0	signal		
+background noise	背景噪声	背景噪音;本底噪声	0	signal		统一"噪声"，勿混用"噪音"
+shot noise	散粒噪声	散粒噪音;散弹噪声;光子散粒噪声	0	signal		
+signal-to-noise ratio	信噪比	信号噪声比;信噪比率	0	signal		
+throughput	通量	吞吐量;吞吐率	0	measurement		仪器语境统一"通量"；网络语境才用"吞吐量"
+high-throughput	高通量	高吞吐;高通过量	0	measurement		
+scalability	可扩展性	扩展性;可伸缩性;规模化能力	0	measurement		
+sensitivity	灵敏度	敏感性;灵敏性	0	measurement		仪器/检测性能统一"灵敏度"；"敏感性"仅用于敏感性分析
+limit of detection	检出限	检测限;检出极限;探测限	0	measurement		
+detection limit	检出限	检测限;检出极限	0	measurement		
+polystyrene bead	聚苯乙烯微球	聚苯乙烯珠;聚苯乙烯小球;聚苯乙烯颗粒	0	materials		bead 统一"微球"，不与 nanoparticle 的"颗粒"混用
+polystyrene beads	聚苯乙烯微球	聚苯乙烯珠;聚苯乙烯小球;聚苯乙烯颗粒	0	materials		
+bead	微球	珠;小球;磁珠	0	materials		
+beads	微球	珠;小球;磁珠	0	materials		
+optofluidic	光流控	光流体;光流控芯片;光流道	0	instrument		全文统一"光流控"
+optofluidic device	光流控装置	光流体装置;光流控器件	0	instrument		
+hydrodynamic focusing	流体动力聚焦	水动力聚焦;流体聚焦	0	instrument		首次可写"流体动力聚焦（hydrodynamic focusing）"
+numerical aperture	数值孔径	数值光圈	0	optics		首现保留缩写 (NA)
+laser	激光器	激光	0	optics		作为装置时"激光器"，作为光时"激光"
+side scatter	侧向散射光	侧散射;侧向散射	0	optics		
+fluorescence	荧光	萤光	0	optics		
+photomultiplier tube	光电倍增管	光倍增管;PMT管	0	instrument		首现保留缩写 (PMT)
+space filter	空间滤波器	空间过滤片;空间滤光器	0	optics		
+conjugate image plane	共轭像面	共轭成像面;共轭平面	0	optics		
+unsupervised	无监督	非监督;无教师	0	ml		与 supervised"有监督"配对；勿用"非监督"
+supervised	有监督	监督式;有教师	0	ml		
+deep learning	深度学习	深度机器学习	0	ml		
+deep learning-based	基于深度学习的	深度学习型	0	ml		句中允许省略"基于…的"外壳，只保留"深度学习"
+convolutional neural network	卷积神经网络	卷积网路;卷积网络	0	ml		首现给全称 + 缩写 (CNN)
+autoregressive	自回归	自动回归;自回归式	0	ml		
+variational autoencoder	变分自编码器	变分自动编码器;VAE自编码器	0	ml		首现给全称 + 缩写 (VAE)
+autoencoder	自编码器	自动编码器	0	ml		
+latent space	潜空间	隐空间;潜在空间	0	ml		全文统一"潜空间"
+posterior	后验	后置	0	stat		统计语境"后验"
+prior	先验	前置	0	stat		
+probability distribution	概率分布	机率分布;几率分布	0	stat		
+ill-posed	不适定	病态;非适定;不良设定	0	math		数学语境固定译"不适定"
+consensus solution	一致解	共识解;共识答案	0	ml		
+median	中位数	中值;中央值	0	stat		
+variance	方差	变异数;方差值	0	stat		
+random sampling	随机采样	随机取样;随机抽样	0	stat		与 sampling"采样"统一
+sampling	采样	取样;抽样	0	stat		
+multiparametric	多参数	多参量;多参数化	0	measurement		全文统一"多参数"
+multiparametric analysis	多参数分析	多参量分析	0	measurement		
+heterogeneous	异质	异相;非均质;异构	0	materials		群体/样品语境"异质"
+heterogeneous mixture	异质混合体系	异质混合物;非均相混合物	0	materials		
+rare	稀有	罕见;稀少	0	general		修饰粒子群"稀有"；疾病语境才用"罕见"
+rare subpopulation	稀有亚群	罕见亚群;稀有亚种群	0	biology		
+subpopulation	亚群	亚种群;子群体	0	biology		
+purity	纯度	纯化度	0	chem		
+purification	纯化	提纯;净化	0	chem		囊泡/蛋白语境统一"纯化"
+non-purified	未纯化	非纯化;未经提纯	0	chem		
+serum	血清	血淸	0	biology		勿与 plasma(血浆) 混
+plasma	血浆	等离子体	0	biology		材料语境才是"等离子体"
+ultracentrifuge	超速离心机	超离心机;超速离心	0	instrument		
+size-exclusion chromatography	尺寸排阻色谱	体积排阻色谱;凝胶过滤色谱;尺寸排除色谱	0	analyt		首现给全称，后文可用 SEC
+diagnostic marker	诊断标志物	诊断标记;诊断指标;诊断标记物	0	clinical		生物标志物语境统一"标志物"
+marker	标志物	标记;标记物;标识	0	clinical		
+colorectal cancer	结直肠癌	大肠癌;结肠直肠癌;直肠结肠癌	0	clinical		全文统一"结直肠癌"
+healthy control	健康对照	健康对照组;正常对照	0	clinical		
+early detection	早期检测	早期发现;早筛	0	clinical		early detection 译"早期检测"；early diagnosis 才是"早期诊断"
+diagnostic accuracy	诊断准确度	诊断准确性;诊断精度	0	clinical		统计量统一"准确度"
+statistical accuracy	统计准确度	统计准确性;统计精度	0	stat		
+significance	显著性	重要性	0	stat		p < 0.05 语境译"显著"；勿用于"明显"
+event	事件	事例;信号事件	0	measurement		单粒子检测语境"事件"
+events per second	事件/秒	每秒事件数;事件每秒	0	measurement		单位可保留原文写法，也可中文化
+flow cytometry	流式细胞术	流式细胞分析;流式细胞仪检测	0	analyt		
+immunoassay	免疫分析	免疫测定;免疫检验	0	analyt		
+biomarker	生物标志物	生物标记物;生物标记	0	clinical		
+lipid	脂质	脂类;脂肪	0	biology		
+cargo	货物	载荷;装载物	0	biology		vesicle cargo 译"货物"；"载荷"仅用于工程语境
+intercellular communication	细胞间通讯	细胞间通信;胞间通讯	0	biology		生物学统一"通讯"
+figure	图	插图	0	general		正文引用写"图 1a"，数字与字母之间不加空格
+table	表	表格	0	general		
+supplementary figure	补充图	附图;补充图片	0	general		Nature 系统一"补充图"
+supplementary information	补充信息	补充材料;支持信息	0	general		
+extended data	扩展数据	延伸数据;扩展资料	0	general		Nature 专有栏目名
+abstract	摘要	提要;文摘	0	general		
+introduction	引言	前言;导言	0	general		
+results	结果	研究结果	0	general		
+discussion	讨论	探讨	0	general		
+methods	方法	实验方法;材料与方法	0	general		章节标题按期刊原栏目名对译
+conclusion	结论	结语	0	general		
+reference	参考文献	引用;参考	0	general		
+author contribution	作者贡献	作者贡献声明	0	general		
+competing interest	利益冲突	竞争利益;利益关系	0	general		Nature 系固定译"利益冲突"
+data availability	数据可用性	数据可得性;数据获取	0	general		
+code availability	代码可用性	代码可得性	0	general		
